@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ジャケ写神経衰弱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="home-screen" class="screen active">
+    <div class="home-inner">
+      <h1 class="title">ジャケ写神経衰弱</h1>
+      <p class="subtitle">カテゴリを選んでスタート</p>
+      <div class="category-list">
+        <button class="category-btn" data-category="single">
+          <span class="category-en">SINGLE</span>
+          <span class="category-ja">シングル</span>
+        </button>
+        <button class="category-btn" data-category="album">
+          <span class="category-en">ALBUM</span>
+          <span class="category-ja">アルバム</span>
+        </button>
+        <button class="category-btn" data-category="miniAlbum">
+          <span class="category-en">MINI ALBUM</span>
+          <span class="category-ja">ミニアルバム</span>
+        </button>
+        <button class="category-btn" data-category="dvdBd">
+          <span class="category-en">DVD&amp;BD</span>
+          <span class="category-ja">DVD&amp;BD</span>
+        </button>
+        <button class="category-btn" data-category="digital">
+          <span class="category-en">DIGITAL</span>
+          <span class="category-ja">デジタル</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen">
+    <header class="game-header">
+      <button id="home-btn" class="home-btn">&#8592; ホームへ戻る</button>
+      <div class="status">
+        <span id="category-label" class="status-item"></span>
+        <span id="move-count" class="status-item">手数: 0</span>
+        <span id="pair-count" class="status-item"></span>
+      </div>
+    </header>
+    <div id="board" class="board"></div>
+  </section>
+
+  <div id="clear-overlay" class="clear-overlay hidden">
+    <div class="clear-box">
+      <p class="clear-message">CLEAR!</p>
+      <p id="clear-stats" class="clear-stats"></p>
+      <div class="clear-actions">
+        <button id="retry-btn">もう一度</button>
+        <button id="back-home-btn">ホームへ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rotate-overlay">
+    <div class="rotate-icon">&#128241;</div>
+    <p>画面を横向きにしてください</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
