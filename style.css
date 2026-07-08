@@ -59,6 +59,12 @@ html, body {
   justify-content: safe center;
   padding: 8px 24px 20px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-list::-webkit-scrollbar {
+  display: none;
 }
 
 .category-btn {
