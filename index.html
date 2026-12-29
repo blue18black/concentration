@@ -2,69 +2,55 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ジャケ写神経衰弱</title>
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="ジャケ写のカードをめくって、同じ絵をそろえる神経衰弱。1人でも、2人でも、コンピューターとでも。">
+<meta name="theme-color" content="#ffe6ec">
+<link rel="stylesheet" href="jk/ui.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ジャケ写神経衰弱"><meta property="og:locale" content="ja_JP"><meta property="og:url" content="https://blue18black.github.io/concentration/">
+<meta property="og:title" content="ジャケ写神経衰弱"><meta property="og:description" content="ジャケ写のカードをめくって、同じ絵をそろえる神経衰弱。1人でも、2人でも、コンピューターとでも。">
+<meta property="og:image" content="https://blue18black.github.io/concentration/images/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/app/192.png"><link rel="apple-touch-icon" href="images/app/apple.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="神経衰弱">
+<style>
+#bd{flex:1;min-height:0;display:grid;place-content:center;gap:var(--g,7px);perspective:1400px}
+.c{position:relative;border:0;background:none;width:var(--z);height:var(--z);animation:deal .3s backwards}@keyframes deal{from{opacity:0;transform:translateY(-26px) rotate(-7deg)}}
+.c>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s cubic-bezier(.3,.1,.3,1)}.c.up>span{transform:rotateY(180deg)}.c.fl>span{animation:lift .3s}@keyframes lift{50%{translate:0 0 60px;scale:1.07}}
+.c i,.c u{position:absolute;inset:0;border-radius:11%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 2px 5px #7a294533}.c i{transform:rotateY(180deg);background-color:#fff}
+.c u{background:radial-gradient(circle,#ff7ba4 0 6%,#fff 6.5% 9%,transparent 9.5%),radial-gradient(circle,transparent 0 12%,#fff 12.5% 13.500%,transparent 14%),conic-gradient(from 20deg,#ffd9e4,#ffb0c8,#ffe9f0,#ffa9c4,#ffd9e4,#ffb0c8,#ffe9f0,#ffa9c4,#ffd9e4);-webkit-mask:none;border:max(3px,.06em) solid #fff}
+.c.ok i{box-shadow:0 0 0 3px var(--c,var(--pk))}.c.ok>span{animation:ok .32s}@keyframes ok{45%{scale:1.1}}.c.ok{pointer-events:none}@media(hover:hover){.c:not(.up):hover u{filter:brightness(1.05)}}
+</style>
 </head>
 <body>
-
-  <section id="home-screen" class="screen active">
-    <div class="home-inner">
-      <h1 class="title">ジャケ写神経衰弱</h1>
-      <p class="subtitle">カテゴリを選んでスタート</p>
-      <div class="category-list">
-        <button class="category-btn" data-category="single">
-          <span class="category-en">SINGLE</span>
-          <span class="category-ja">シングル</span>
-        </button>
-        <button class="category-btn" data-category="album">
-          <span class="category-en">ALBUM</span>
-          <span class="category-ja">アルバム</span>
-        </button>
-        <button class="category-btn" data-category="miniAlbum">
-          <span class="category-en">MINI ALBUM</span>
-          <span class="category-ja">ミニアルバム</span>
-        </button>
-        <button class="category-btn" data-category="dvdBd">
-          <span class="category-en">DVD&amp;BD</span>
-          <span class="category-ja">DVD&amp;BD</span>
-        </button>
-        <button class="category-btn" data-category="digital">
-          <span class="category-en">DIGITAL</span>
-          <span class="category-ja">デジタル</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="game-screen" class="screen">
-    <header class="game-header">
-      <button id="home-btn" class="home-btn">&#8592; ホームへ戻る</button>
-      <div class="status">
-        <span id="category-label" class="status-item"></span>
-        <span id="move-count" class="status-item">手数: 0</span>
-        <span id="pair-count" class="status-item"></span>
-      </div>
-    </header>
-    <div id="board" class="board"></div>
-  </section>
-
-  <div id="clear-overlay" class="clear-overlay hidden">
-    <div class="clear-box">
-      <p class="clear-message">CLEAR!</p>
-      <p id="clear-stats" class="clear-stats"></p>
-      <div class="clear-actions">
-        <button id="retry-btn">もう一度</button>
-        <button id="back-home-btn">ホームへ戻る</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="rotate-overlay">
-    <div class="rotate-icon">&#128241;</div>
-    <p>画面を横向きにしてください</p>
-  </div>
-
-  <script src="script.js"></script>
+<div class="scr" id="home"><div class="card"><h1><img src="images/logo.webp" width="1100" height="519" alt="ジャケ写神経衰弱"></h1><div class="seg" id="cat"><button data-v="sin">シングル</button><button data-v="al">アルバム</button><button data-v="dig">デジタル</button><button data-v="mix">まぜまぜ</button></div><div class="seg" id="num"><button data-v="6">6組</button><button data-v="12">12組</button><button data-v="99">ぜんぶ</button></div><div class="seg" id="who"><button data-v="0">1人</button><button data-v="1">2人</button><button data-v="2">CPU 弱</button><button data-v="3">CPU 強</button></div><p id="best"></p><button class="go" id="go">はじめる</button><div class="row"><button class="sub snd"></button></div></div></div>
+<div class="scr" id="game" hidden><div class="bar"><button class="sub" id="back">やめる</button><div class="pl" id="p0" style="--c:var(--a)"><span></span><b></b></div><div class="pl" id="p1" style="--c:var(--b)"><span></span><b></b></div></div><div id="bd"></div></div>
+<div id="msg" role="status"><span></span></div><div id="end" hidden><div class="card"><h1 id="et"></h1><p id="ep"></p><button class="go" id="again">もう一度</button><button class="sub" id="toh">えらびなおす</button></div></div>
+<script src="snd.js"></script><script src="jk/tokisen.js"></script><script src="jk/ui.js"></script>
+<script>
+UI.init('concentration'); const NAMES = {"al-1.png": "どきどき♡クリスマスパーティー vol.2", "al-2.jpg": "ときおとめ", "al-3.jpg": "ときめきがすべて", "al-4.jpg": "ときめく恋と青春", "al-5.jpg": "ときめきルールブック", "al-6.jpg": "ときめきえがお", "db-1.jpg": "Dynamite!! 1 DAY WORLD LEAGUE", "db-2.jpg": "どきどきクリスマスパーティー2019", "dig-1.jpg": "ツヨクなる", "dig-2.jpg": "超ときめき♡宣伝部", "dig-3.jpg": "かわいいメモリアル", "dig-4.jpg": "Sora", "dig-5.jpg": "リトライ、青春!", "dig-6.jpeg": "きみにとっての幸せになりたいの", "dig-7.jpg": "最上級にかわいいの!", "dig-8.jpg": "プリンセスヒーロー", "dig-9.jpeg": "こんなあたしはいかがですか", "dig-10.jpeg": "SHINY PINK", "dig-11.jpg": "うぬぼれくらいでいいじゃない", "dig-12.jpg": "ひみつのふふふ", "dig-13.jpeg": "Happy Time", "dig-14.jpg": "キラキラミライ", "dig-15.jpg": "来世でも誇れる人生をっ!", "dig-16.jpeg": "あっち向いてキュン", "dig-17.jpg": "10000000万%愛♡", "dig-18.jpeg": "画面越しのエンジェル", "dig-19.jpg": "開花宣言!", "dig-20.jpg": "私がチョコです♡", "dig-21.jpeg": "絶対的主人公", "dig-22.jpg": "どりーむじゃんぼ!", "dig-23.jpg": "くらえ、乙女泣き!", "mal-1.jpg": "すきすきすきすきすきすきっ!", "mal-2.jpg": "ハートギュッと!", "sin-1.jpg": "土っキュン♡!!少女", "sin-2.jpg": "季節外れのときめき♡サマー", "sin-3.jpg": "むてきのうた", "sin-4.jpg": "ガンバ!!", "sin-5.jpg": "どどどどどりーまー", "sin-6.jpg": "DEADHEAT", "sin-7.jpg": "ときめき♡宣伝部のVICTORY STORY", "sin-8.jpg": "恋のシェイプアップ♡", "sin-9.gif": "トゥモロー最強説!!", "sin-10.jpg": "STAR", "sin-11.jpg": "LOVEイヤイヤ期", "sin-12.jpg": "かわいいメモリアル", "sin-13.jpg": "最上級にかわいいの!", "sin-14.jpg": "世界でいちばんアイドル", "sin-15.jpg": "ハニートリガー", "sin-16.jpeg": "Twinkle Start", "sin-17.jpg": "ハートな胸の内♡", "sin-18.jpg": "どりーむじゃんぼ!"}, F = JK.tokisen.files, name = k => NAMES[F[k]] || '', o = Object.assign({ cat:'sin', num:12, who:0 }, UI.get('opt', {}));
+let S = null, busy = 0; const kind = k => F[k].split('-')[0], pool = () => UI.order().filter(k => o.cat === 'mix' || kind(k) === o.cat || o.cat === 'al' && ['mal', 'db'].includes(kind(k))), key = () => o.cat + pairs(), pairs = () => Math.min(o.num, pool().length);
+function opts() { UI.set('opt', o); const b = UI.get(key(), 0); $('best').textContent = pairs() + '組・' + pairs() * 2 + 'まい' + (!+o.who && b ? '　ベスト ' + b + '手' : ''); }
+for (const k of ['cat', 'num', 'who']) UI.seg($(k), o[k], v => { o[k] = k === 'cat' ? v : +v; opts(); }); opts();
+function start() { const list = UI.shuffle(pool().slice()).slice(0, pairs()), deck = UI.shuffle([...list, ...list]); S = { id:Math.random(), deck, open:[], done:new Set(), turn:0, pt:[0, 0], moves:0, t:Date.now(), know:new Map(), wait:0 }; $('bd').innerHTML = ''; deck.forEach((k, i) => { const b = document.createElement('button'); b.className = 'c'; b.style.animationDelay = i * 12 + 'ms'; b.setAttribute('aria-label', 'カード' + (i + 1)); b.innerHTML = '<span><u></u><i></i></span>'; UI.face(b.querySelector('i'), k); b.onclick = () => { if (!(o.who > 1 && S.turn)) flip(i); }; $('bd').append(b); }); $('home').hidden = true; $('end').hidden = true; $('game').hidden = false; $('p1').hidden = !+o.who; fit(); hud(); SND.slide(1); }
+/* 画面に一番大きく入る並べ方をさがす */
+function fit() { if (!S) return; const w = $('bd').clientWidth, h = $('bd').clientHeight, n = S.deck.length, g = n > 30 ? 6 : 9; let b = 0, c = 1; for (let i = 2; i <= n; i++) { const r = Math.ceil(n / i), z = Math.min((w - g * (i - 1)) / i, (h - g * (r - 1)) / r, 190); if (z > b + (n % i ? 1.5 : 0) || z >= b && !(n % i)) { b = z; c = i; } } $('bd').style.setProperty('--z', Math.floor(b) + 'px'); $('bd').style.setProperty('--g', g + 'px'); $('bd').style.gridTemplateColumns = `repeat(${c},${Math.floor(b)}px)`; } new ResizeObserver(fit).observe($('bd'));
+const el = i => $('bd').children[i]; function hud() { const w = +o.who; $('p0').querySelector('span').textContent = w ? w > 1 ? 'あなた' : 'プレイヤー1' : '手数'; $('p0').querySelector('b').textContent = w ? S.pt[0] : S.moves; $('p1').querySelector('span').textContent = w > 1 ? 'CPU' : 'プレイヤー2'; $('p1').querySelector('b').textContent = S.pt[1]; $('p0').classList.toggle('on', !S.turn); $('p1').classList.toggle('on', !!S.turn); }
+function turnCard(i, up) { const e = el(i).classList; e.remove('fl'); void el(i).offsetWidth; e.add('fl'); e.toggle('up', up); el(i).setAttribute('aria-label', up ? name(S.deck[i]) : 'カード' + (i + 1)); }
+function flip(i) { if (S.wait && S.open.length === 2) close(); if (S.done.has(i) || S.open.includes(i) || S.open.length > 1) return; turnCard(i, true); SND.put(); S.know.set(i, S.deck[i]); S.open.push(i); if (S.open.length < 2) return; S.moves++; const [a, b] = S.open, id = S.id; if (S.deck[a] === S.deck[b]) { S.done.add(a).add(b); S.open = []; S.pt[S.turn]++; setTimeout(() => { if (S.id !== id) return; for (const c of [a, b]) { el(c).style.setProperty('--c', S.done && +o.who ? `var(--${'ab'[who]})` : 'var(--pk)'); el(c).classList.add('ok'); } SND.good(S.pt[who]); UI.say('『' + name(S.deck[a]) + '』'); }, 260); const who = S.turn; hud(); if (S.done.size === S.deck.length) setTimeout(() => S.id === id && end(), 900); else cpu(); } else { hud(); S.wait = setTimeout(close, 850); } } // まちがいは少し見せてから裏に戻す。待たずに次を押してもよい
+function close() { clearTimeout(S.wait); S.wait = 0; for (const c of S.open) turnCard(c, false); S.open = []; if (+o.who) { S.turn = 1 - S.turn; hud(); } cpu(); }
+/* CPU: 見たカードをおぼえている割合が、強さで変わる */
+function cpu() { if (!(o.who > 1 && S.turn) || S.done.size === S.deck.length) return; const id = S.id, m = o.who === 3 ? .9 : .4, rest = S.deck.map((_, i) => i).filter(i => !S.done.has(i)), mem = [...S.know].filter(([i]) => !S.done.has(i) && Math.random() < m), seen = {}; let a = -1, b = -1; for (const [i, k] of mem) { if (seen[k] !== undefined) { a = seen[k]; b = i; } seen[k] = i; } const any = l => l[Math.random() * l.length | 0]; if (a < 0) a = any(rest.filter(i => !S.know.has(i)).concat(rest.every(i => S.know.has(i)) ? rest : [])); setTimeout(() => { if (S.id !== id || !S.turn) return; flip(a); if (b < 0) { const t = seen[S.deck[a]]; b = t !== undefined && t !== a ? t : any(rest.filter(i => i !== a && !S.know.has(i)).concat(rest.length === 2 ? rest.filter(i => i !== a) : [])) ?? any(rest.filter(i => i !== a)); } setTimeout(() => { if (S.id === id && S.turn) flip(b); }, 520); }, 620); }
+function end() { SND.win(); const w = +o.who, t = UI.clock((Date.now() - S.t) / 1000); if (w) { const [a, b] = S.pt; $('et').textContent = a === b ? '引き分け' : w > 1 ? a > b ? 'あなたの勝ち!' : 'CPUの勝ち' : 'プレイヤー' + (a > b ? 1 : 2) + 'の勝ち!'; $('ep').innerHTML = `<b>${a} − ${b}</b>`; } else { const b = UI.get(key(), 0), r = !b || S.moves < b; if (r) UI.set(key(), S.moves); $('et').textContent = 'ぜんぶそろった!'; $('ep').innerHTML = `<b>${S.moves}</b> 手　${t}\n${r ? '自己ベスト！' : 'ベスト ' + b + '手'}`; } $('end').hidden = false; }
+const home = () => { if (S) S.id = 0; $('game').hidden = $('end').hidden = true; $('home').hidden = false; opts(); }; $('go').onclick = $('again').onclick = start; $('back').onclick = $('toh').onclick = home; window.READY = 1;
+</script>
+<script>
+/* 全画面とダウンロード（画面には何も出さない）。スマホで、最初に画面を押したときと、始めるボタンを押したときに全画面にする。
+   LINE などのアプリの中で開いた画面では、表示が乱れることがあるので使わない。iPhone の Safari は対応していないことがある */
+if (!/\bLine\/|FBAN|FBAV|Instagram|Twitter|; wv\)/i.test(navigator.userAgent) && document.documentElement.requestFullscreen && matchMedia('(pointer:coarse)').matches) {
+  let first = true;
+  addEventListener('click', e => { if (document.fullscreenElement || matchMedia('(display-mode:fullscreen)').matches || !first && !e.target.closest?.('#go,#again')) return; first = false; document.documentElement.requestFullscreen({ navigationUI:'hide' }).catch(() => {}); }, true);
+}
+if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache:'none' }).catch(e => console.warn('ダウンロードの準備ができませんでした', e));
+</script>
 </body>
 </html>

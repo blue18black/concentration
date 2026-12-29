@@ -1,0 +1,38 @@
+{
+  "id": "/concentration/",
+  "name": "ジャケ写神経衰弱",
+  "short_name": "神経衰弱",
+  "description": "ジャケ写のカードをめくって、同じ絵をそろえる神経衰弱。1人でも、2人でも、コンピューターとでも。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#ffe6ec",
+  "theme_color": "#ffe6ec",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "images/app/192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/app/512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "images/app/round.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
